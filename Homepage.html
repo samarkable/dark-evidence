@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Evidence</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Courier+Prime&family=Inter:wght@300&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- 1. LAYOUT & THEME --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #050505;
+            
+            /* --- BACKGROUND --- */
+            background-image: 
+                linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,1)),
+                url('https://images.unsplash.com/photo-1505635552518-3448ff116af3?q=80&w=1080'); 
+            
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            
+            color: #ffffff;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Inter', sans-serif;
+            padding: 40px 20px;
+            overflow: hidden;
+        }
+
+        /* --- 2. HEADER (NEW STYLE) --- */
+        header {
+            text-align: center;
+            animation: fadeIn 3s ease-in;
+            margin-top: 30px;
+        }
+
+        h1 {
+            /* NEW FONT: Cinzel */
+            font-family: 'Cinzel', serif; 
+            font-size: 3.2rem;
+            color: #e0e0e0; /* Ghostly White */
+            
+            /* Bahut saara gap taaki premium lage */
+            letter-spacing: 8px; 
+            line-height: 1.2;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            
+            /* Subtle Red Glow behind text */
+            text-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+            border-bottom: 2px solid #ff3333;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .attribution {
+            font-family: 'Courier Prime', monospace;
+            color: #ff3333; /* Red Text */
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            opacity: 0.8;
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        /* --- 3. PLAY BUTTON (Minimalist) --- */
+        main {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .play-btn {
+            background: transparent;
+            color: #fff;
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            padding: 20px 60px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.5s ease;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            backdrop-filter: blur(3px);
+        }
+
+        /* Hover Effect: Pura Red ho jayega */
+        .play-btn:hover {
+            background-color: #800000; /* Dark Blood Red */
+            border-color: #ff3333;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.6);
+            letter-spacing: 8px; /* Text thoda phailega */
+        }
+
+        /* --- 4. FOOTER --- */
+        footer {
+            text-align: center;
+            font-size: 0.75rem;
+            opacity: 0.6;
+            margin-bottom: 10px;
+        }
+
+        .donate-link {
+            color: #888;
+            text-decoration: none;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .donate-link:hover { color: #fff; }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeIn {
+            from { opacity: 0; letter-spacing: 20px; } /* Text phail ke aayega */
+            to { opacity: 1; letter-spacing: 8px; }
+        }
+
+        @media (max-width: 400px) {
+            h1 { font-size: 2.2rem; letter-spacing: 4px; }
+            .play-btn { padding: 15px 40px; font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Dark Evidence</h1>
+        <span class="attribution">Based on True Events</span>
+    </header>
+
+    <main>
+        <a href="selectarticle.html" class="play-btn">Investigate</a>
+    </main>
+<footer>
+    <a href="#" id="donate-link" class="donate-link">Support Development</a>
+</footer>
+
+<div id="qr-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); justify-content:center; align-items:center; z-index:1000;">
+    <div style="position:relative; background:#111; padding:20px; border-radius:12px; text-align:center; max-width:300px; width:80%;">
+        <span id="close-qr" style="position:absolute; top:10px; right:15px; color:#ff3333; font-size:1.5rem; cursor:pointer;">&times;</span>
+        <h3 style="color:#ff3333; font-family:'Cinzel', serif; margin-bottom:15px;">Support Development</h3>
+        <p style="color:#ccc; font-family:'Courier Prime', monospace; margin-bottom:15px;">Click below to pay via Google Pay</p>
+        <a href="upi://pay?pa=samarrk007@oksbi&pn=Samar%20Kamble&cu=INR" style="display:inline-block; padding:12px 25px; background:#ff3333; color:#000; font-family:'Cinzel', serif; text-decoration:none; border-radius:6px;">Pay via GPay</a>
+    </div>
+</div>
+
+<script>
+    const donateLink = document.getElementById('donate-link');
+    const qrModal = document.getElementById('qr-modal');
+    const closeQr = document.getElementById('close-qr');
+
+    donateLink.addEventListener('click', function(e){
+        e.preventDefault();
+        qrModal.style.display = 'flex';
+    });
+
+    closeQr.addEventListener('click', function(){
+        qrModal.style.display = 'none';
+    });
+
+    window.addEventListener('click', function(e){
+        if(e.target == qrModal){
+            qrModal.style.display = 'none';
+        }
+    });
+</script>
+    
+</body>
+</html>
+

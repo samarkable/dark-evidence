@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dark Evidence - The Exorcism of Emily Rose</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Courier+Prime&family=Inter:wght@300&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { 
+    font-family: 'Inter', sans-serif; 
+    color:#fff; 
+    background-color:#050505;
+    background-image: linear-gradient(to bottom, rgba(0,0,0,0.7), rgba(0,0,0,1)), url('https://images.unsplash.com/photo-1505635552518-3448ff116af3?q=80&w=1080'); 
+    background-size: cover; background-position: center; background-attachment: fixed;
+    line-height:1.7; padding:30px 15px;
+}
+.container { max-width:900px; margin:0 auto; background:rgba(10,10,10,0.85); padding:30px; border-radius:12px; box-shadow:0 10px 40px rgba(0,0,0,0.5); }
+
+header { text-align:center; margin-bottom:25px; animation:fadeIn 2s ease-in; }
+h1 { font-family:'Cinzel', serif; font-size:3rem; color:#e0e0e0; letter-spacing:6px; text-transform:uppercase; text-shadow:0 0 20px rgba(255,0,0,0.4); border-bottom:2px solid #ff3333; display:inline-block; padding-bottom:10px; margin-bottom:5px; }
+.attribution { font-family:'Courier Prime', monospace; font-size:0.85rem; color:#ff3333; letter-spacing:3px; opacity:0.8; }
+
+nav { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+nav button { padding:8px 14px; border:none; border-radius:6px; background:#330000; color:#fff; cursor:pointer; transition:0.3s; font-family:'Cinzel', serif; text-transform:uppercase; letter-spacing:2px; }
+nav button.active { background:#ff0000; box-shadow:0 0 20px rgba(255,0,0,0.5); }
+
+article { display:none; }
+article.active { display:block; }
+section { margin-bottom:18px; }
+h2 { font-family:'Cinzel', serif; color:#ff3333; margin-bottom:8px; text-shadow:0 0 10px rgba(255,0,0,0.3); }
+p { color:#ccc; line-height:1.7; text-align:justify; }
+ul { padding-left:20px; color:#ccc; }
+
+footer { text-align:center; margin-top:30px; opacity:0.7; font-size:0.75rem; }
+footer a { color:#888; text-decoration:none; letter-spacing:1px; font-family:'Courier Prime', monospace; }
+footer a:hover { color:#fff; }
+
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+
+@media(max-width:500px){ h1{font-size:2rem; letter-spacing:3px;} nav button{padding:6px 10px; font-size:0.8rem;} }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<header>
+    <h1>Dark Evidence</h1>
+    <span class="attribution">The Exorcism of Emily Rose</span>
+</header>
+
+<nav>
+    <button data-page="1" class="active">Page 1</button>
+    <button data-page="2">Page 2</button>
+    <button data-page="3">Page 3</button>
+</nav>
+
+<!-- PAGE 1 -->
+<article id="page-1" class="active">
+<section>
+<h2>Emily Rose: The Story Begins</h2>
+<p>The tragic tale of Emily Rose, inspired by the real-life story of Anneliese Michel, reveals a disturbing intersection of faith and mental illness. Born in 1952 in Germany, Emily grew up in a deeply religious family. By her late teens, she experienced severe seizures, hallucinations, and extreme mood swings. Despite medical treatment, her condition worsened. Emily’s family and local clergy became convinced she was possessed, observing bizarre behavior such as violent outbursts, speaking in unknown voices, and aversion to religious icons. Unable to find a medical solution, her parents requested priests to perform an exorcism, believing that malevolent spirits controlled her body and mind. The case raises fundamental questions about the boundary between psychological disorder and spiritual belief, highlighting how faith can shape human action in extreme situations. Emily's story serves as a cautionary tale about the dangers of misinterpreting mental illness as supernatural phenomena.</p>
+</section>
+</article>
+
+<!-- PAGE 2 -->
+<article id="page-2">
+<section>
+<h2>The Exorcism Rituals</h2>
+<p>Emily’s alleged possession led to nearly a year of intensive exorcism sessions conducted by Catholic priests. Detailed logs recorded her violent convulsions, screaming, and extreme reactions to religious texts. The rituals, often lasting several hours, were intended to expel the supposed demons. Over time, Emily became severely malnourished and dehydrated, suffering visible physical trauma. The situation drew the attention of medical professionals, who argued that her symptoms were consistent with epilepsy and psychosis rather than possession. The conflict between medical evidence and spiritual interpretation culminated in a legal and ethical dilemma. The story emphasizes the potential dangers when religious belief overrides professional medical advice, particularly when dealing with vulnerable individuals. Emily's tragic deterioration during these exorcisms is a grim testament to the risks of misunderstanding mental illness in the context of faith.</p>
+</section>
+</article>
+
+<!-- PAGE 3 -->
+<article id="page-3">
+<section>
+<h2>Death, Trial, and Legacy</h2>
+<p>Emily Rose died at the age of 23 due to malnutrition and complications from the exorcisms. Her parents and the priests involved faced trial for negligent homicide. The proceedings revealed detailed exorcism records, medical reports, and witness testimonies. While the court acknowledged the religious intentions behind the exorcism, partial culpability was assigned to those responsible for her care. Emily’s story inspired the 2005 film “The Exorcism of Emily Rose,” documentaries, and scholarly discussions on the ethics of exorcism practices. Today, her case serves as a stark warning about the intersection of mental health, religion, and legal responsibility. It remains one of the most haunting examples of the human cost when superstition and devotion collide with reality.</p>
+</section>
+</article>
+
+<footer>
+    <a href="selectarticle.html" class="back-link">← Back to Cases</a>
+</footer>
+
+</div>
+
+<script>
+const buttons=document.querySelectorAll('nav button');
+const pages=document.querySelectorAll('article');
+buttons.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+        const page=btn.getAttribute('data-page');
+        pages.forEach(p=>p.classList.remove('active'));
+        document.getElementById('page-'+page).classList.add('active');
+        buttons.forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        window.scrollTo(0,0);
+    });
+});
+</script>
+
+</body>
+</html>
